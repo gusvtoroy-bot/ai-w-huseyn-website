@@ -10,10 +10,17 @@ document.querySelectorAll('.js-buy').forEach((a) => {
   a.rel = 'noopener';
 });
 
+const heroVideo = document.getElementById('heroVideo');
+
+// ---- sticky header: compact once the page scrolls ----
+const bar = document.querySelector('.bar');
+const onScroll = () => bar.classList.toggle('is-scrolled', window.scrollY > 40);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
 // ---- staggered section entrances ----
 const reveals = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
-  // stagger siblings inside the same parent
   const groups = new Map();
   reveals.forEach((el) => {
     const p = el.parentElement;
@@ -31,41 +38,92 @@ if ('IntersectionObserver' in window) {
   reveals.forEach((el) => el.classList.add('is-in'));
 }
 
-// ---- how-it-works accordion ----
-const stages = [...document.querySelectorAll('.stage')];
-stages.forEach((stage) => {
-  stage.querySelector('.stage__name').addEventListener('click', () => {
-    stages.forEach((s) => {
-      const open = s === stage;
-      s.classList.toggle('is-open', open);
-      s.querySelector('.stage__name').setAttribute('aria-expanded', String(open));
+// ---- video carousel (swipe, arrows, dots, inline playback) ----
+const track = document.getElementById('track');
+if (track) {
+  const slides = [...track.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('#dots button')];
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  let current = 0;
+
+  const stopAll = (except) => {
+    slides.forEach((s) => {
+      if (s === except) return;
+      const v = s.querySelector('video');
+      if (!v.paused) v.pause();
+      s.classList.remove('is-playing');
+      v.controls = false;
     });
+  };
+  const setCurrent = (i) => {
+    current = i;
+    dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    stopAll(slides[i]);
+  };
+  const goTo = (i) => {
+    const k = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: k * track.clientWidth, behavior: 'smooth' });
+  };
+  prev.addEventListener('click', () => goTo(current - 1));
+  next.addEventListener('click', () => goTo(current + 1));
+  dots.forEach((d, k) => d.addEventListener('click', () => goTo(k)));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
   });
-});
+  let raf;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== current) setCurrent(i);
+    });
+  }, { passive: true });
+
+  slides.forEach((s) => {
+    const v = s.querySelector('video');
+    s.querySelector('.slide__play').addEventListener('click', () => {
+      if (!v.getAttribute('src')) v.src = v.dataset.src;
+      stopAll(s);
+      if (heroVideo) heroVideo.pause();
+      s.classList.add('is-playing');
+      v.controls = true;
+      v.play().catch(() => {});
+    });
+    v.addEventListener('ended', () => { s.classList.remove('is-playing'); v.controls = false; });
+  });
+  setCurrent(0);
+}
 
 // ---- cost calculator ----
 const range = document.getElementById('calcRange');
 if (range) {
   const out = document.getElementById('calcN');
   const ed = document.getElementById('calcEditor');
-  const co = document.getElementById('calcCourse');
-  const fmt = (n) => String(n);
+  const bE = document.getElementById('barEditor');
+  const bC = document.getElementById('barCourse');
+  const bL = document.getElementById('barLater');
+  const FIRST = 30 + 34, LATER = 34;
   const update = () => {
     const n = Number(range.value);
+    const lo = n * 20, hi = n * 30;
+    const max = Math.max(hi, FIRST);
     out.textContent = n;
-    ed.textContent = `${fmt(n * 200)}–${fmt(n * 300)} ₼`;
-    co.textContent = `${30 + 34} ₼`;
-    const pct = ((n - range.min) / (range.max - range.min)) * 100;
-    range.style.setProperty('--p', pct + '%');
+    ed.textContent = `${lo}–${hi} ₼`;
+    bE.style.width = (hi / max) * 100 + '%';
+    bC.style.width = (FIRST / max) * 100 + '%';
+    bL.style.width = (LATER / max) * 100 + '%';
   };
   range.addEventListener('input', update);
   update();
 }
 
-// ---- video player (dialog) ----
+// ---- hero "listen with sound" player (dialog) ----
 const player = document.getElementById('player');
 const pv = document.getElementById('playerVideo');
-const heroVideo = document.getElementById('heroVideo');
 function openPlayer(src) {
   if (heroVideo) heroVideo.pause();
   pv.src = src;
@@ -78,40 +136,20 @@ function closePlayer() {
   pv.removeAttribute('src');
   pv.load();
   if (player.open) player.close();
-  if (heroVideo) heroVideo.play().catch(() => {});
 }
-document.querySelectorAll('.reel__play').forEach((b) => b.addEventListener('click', () => openPlayer(b.dataset.src)));
 document.getElementById('heroSound')?.addEventListener('click', () => openPlayer('media/fantom-tixac.mp4'));
 document.getElementById('playerClose').addEventListener('click', closePlayer);
 player.addEventListener('close', () => { pv.pause(); if (heroVideo) heroVideo.play().catch(() => {}); });
 player.addEventListener('click', (e) => { if (e.target === player) closePlayer(); });
 
-// ---- mobile buy dock: show after the hero, hide over the price section ----
-const dock = document.getElementById('dock');
-const hero = document.querySelector('.hero');
-const price = document.getElementById('qiymet');
-if (dock && hero && 'IntersectionObserver' in window) {
-  let pastHero = false, atPrice = false, atCalc = false;
-  const sync = () => {
-    const on = pastHero && !atPrice && !atCalc;
-    dock.classList.toggle('is-on', on);
-    dock.setAttribute('aria-hidden', String(!on));
-    dock.querySelector('a').tabIndex = on ? 0 : -1;
-  };
-  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe(hero);
-  if (price) new IntersectionObserver(([e]) => { atPrice = e.isIntersecting; sync(); }).observe(price);
-  const calc = document.getElementById('calc');
-  if (calc) new IntersectionObserver(([e]) => { atCalc = e.isIntersecting; sync(); }).observe(calc);
-}
-
-// pause looping videos that are off screen (saves battery and data)
+// loops play only on screen; carousel videos pause when scrolled away
 if ('IntersectionObserver' in window) {
   const vio = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       const v = e.target;
-      if (e.isIntersecting) v.play().catch(() => {});
-      else v.pause();
+      if (v.loop) { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }
+      else if (!e.isIntersecting && !v.paused) v.pause();
     });
   }, { threshold: 0.1 });
-  document.querySelectorAll('video[loop]').forEach((v) => vio.observe(v));
+  document.querySelectorAll('video').forEach((v) => { if (v.id !== 'playerVideo') vio.observe(v); });
 }

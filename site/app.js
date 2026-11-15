@@ -1,7 +1,7 @@
 // Claude ilə sıfırdan Reels — page behaviour
 
 // ---- WhatsApp: change the number here only ----
-const WA_NUMBER = '994000000000';
+const WA_NUMBER = '994556041922';
 const WA_TEXT = "Salam! 'Claude ilə sıfırdan Reels' kursunu almaq istəyirəm.";
 const waLink = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_TEXT)}`;
 document.querySelectorAll('.js-buy').forEach((a) => {

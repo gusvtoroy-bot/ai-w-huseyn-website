@@ -71,10 +71,10 @@
     </div>
   </div>
   <figure class="hero__reel rise">
-    <div class="phone">
+    <div class="device"><div class="phone">
       <video id="heroVideo" src="media/hero-loop.mp4" poster="media/fantom-tixac.jpg" autoplay muted loop playsinline preload="auto" aria-label="Fantom tıxac, 3D skill ilə hazırlanmış Reels"></video>
       <button class="phone__sound" id="heroSound" type="button">Səsli izlə</button>
-    </div>
+    </div></div>
     <figcaption>Fantom tıxac. Reel Studio 3D skill-i ilə hazırlanıb.</figcaption>
   </figure>
 </section>
@@ -87,32 +87,27 @@
   </div>
 
   <div class="carousel reveal" aria-roledescription="karusel" aria-label="Nümunə videolar">
-    <div class="carousel__track" id="track" tabindex="0">
-      <figure class="slide" aria-roledescription="slayd" aria-label="1 / 3">
+    <div class="device device--carousel"><div class="carousel__track" id="track" tabindex="0">
+      <figure class="slide" data-title="3D gecə şəhəri" data-meta="Fantom tıxac · 71 san" aria-roledescription="slayd" aria-label="1 / 3">
         <div class="slide__media">
           <video preload="none" playsinline poster="media/fantom-tixac.jpg" data-src="media/fantom-tixac.mp4"></video>
           <button class="slide__play" type="button" aria-label="Fantom tıxac videosunu səsli izlə"><svg><use href="#i-play"/></svg></button>
-          <span class="slide__tag">3D</span>
         </div>
-        <figcaption><strong>3D gecə şəhəri</strong> Fantom tıxac · 71 san</figcaption>
       </figure>
-      <figure class="slide" aria-roledescription="slayd" aria-label="2 / 3">
+      <figure class="slide" data-title="2D izah" data-meta="Claude əsasları · 62 san" aria-roledescription="slayd" aria-label="2 / 3">
         <div class="slide__media">
           <video preload="none" playsinline poster="media/claude-basics.jpg" data-src="media/claude-basics.mp4"></video>
           <button class="slide__play" type="button" aria-label="Claude əsasları videosunu səsli izlə"><svg><use href="#i-play"/></svg></button>
-          <span class="slide__tag">2D</span>
         </div>
-        <figcaption><strong>2D izah</strong> Claude əsasları · 62 san</figcaption>
       </figure>
-      <figure class="slide" aria-roledescription="slayd" aria-label="3 / 3">
+      <figure class="slide" data-title="İllüstrasiya" data-meta="Sarı alov · 71 san" aria-roledescription="slayd" aria-label="3 / 3">
         <div class="slide__media">
           <video preload="none" playsinline poster="media/sari-alov.jpg" data-src="media/sari-alov.mp4"></video>
           <button class="slide__play" type="button" aria-label="Sarı alov videosunu səsli izlə"><svg><use href="#i-play"/></svg></button>
-          <span class="slide__tag">İllüstrasiya</span>
         </div>
-        <figcaption><strong>İllüstrasiya</strong> Sarı alov · 71 san</figcaption>
       </figure>
-    </div>
+    </div></div>
+    <p class="carousel__cap" id="slideCap" aria-live="polite"><strong>3D gecə şəhəri</strong> Fantom tıxac · 71 san</p>
     <div class="carousel__nav">
       <button class="carousel__btn" type="button" id="prev" aria-label="Əvvəlki video"><svg><use href="#i-left"/></svg></button>
       <div class="carousel__dots" id="dots">
@@ -274,10 +269,10 @@
       </div>
     </article>
 
-    <article class="block block--flip reveal">
+    <article class="block reveal">
       <h3>Reel Studio 3D skill-i</h3>
       <div class="block__row">
-        <div class="art art--svg">
+        <div class="art art--svg" style="--bg:#0F1530">
           <svg viewBox="0 0 300 400" role="img" aria-label="Qrafika: gecə şəhəri, alov qüllələri, tıxacda maşınlar">
             <defs>
               <pattern id="win" width="12" height="14" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="5" height="6" fill="#FFC75A"/></pattern>
@@ -332,7 +327,7 @@
     <article class="block reveal">
       <h3>Reel Studio Explainer skill-i</h3>
       <div class="block__row">
-        <div class="art art--svg">
+        <div class="art art--svg" style="--bg:#E9661A">
           <svg viewBox="0 0 300 400" role="img" aria-label="Qrafika: şəbəkəli lövhə, sancaqlı kart, chat balonları, möhür">
             <defs>
               <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="1"/></pattern>
@@ -380,10 +375,10 @@
       </div>
     </article>
 
-    <article class="block block--flip reveal">
+    <article class="block reveal">
       <h3>İllüstrasiya skill-i</h3>
       <div class="block__row">
-        <div class="art art--svg">
+        <div class="art art--svg" style="--bg:#17110D">
           <svg viewBox="0 0 300 400" role="img" aria-label="Qrafika: qaz plitəsində sarı alov və xəbərdarlıq nişanı">
             <defs>
               <path id="flame" d="M0 0 C-11 -12 -10 -36 0 -58 C10 -36 11 -12 0 0Z"/>

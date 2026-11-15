@@ -59,6 +59,8 @@ if (track) {
   const setCurrent = (i) => {
     current = i;
     dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+    const cap = document.getElementById('slideCap');
+    if (cap) cap.innerHTML = `<strong>${slides[i].dataset.title}</strong> ${slides[i].dataset.meta}`;
     prev.disabled = i === 0;
     next.disabled = i === slides.length - 1;
     stopAll(slides[i]);

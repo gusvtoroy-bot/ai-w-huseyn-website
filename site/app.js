@@ -8,6 +8,12 @@ document.querySelectorAll('.js-buy').forEach((a) => {
   a.href = waLink;
   a.target = '_blank';
   a.rel = 'noopener';
+  // count clicks on every buy button in GoatCounter (event: "kursu-al")
+  a.addEventListener('click', () => {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: 'kursu-al', title: 'Kursu al (WhatsApp)', event: true });
+    }
+  });
 });
 
 const heroVideo = document.getElementById('heroVideo');

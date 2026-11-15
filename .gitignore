@@ -1,0 +1,8 @@
+# raw source videos stay local (compressed copies live in site/media)
+/*.mp4
+/*.mov
+.DS_Store
+.taste-skill/
+.claude/
+node_modules/
+.netlify/

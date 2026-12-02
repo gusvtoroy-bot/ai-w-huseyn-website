@@ -106,6 +106,21 @@ if (track) {
   setCurrent(0);
 }
 
+// ---- client case video (inline, with sound) ----
+const caseVideo = document.getElementById('caseVideo');
+const casePlay = document.getElementById('casePlay');
+if (caseVideo && casePlay) {
+  casePlay.addEventListener('click', () => {
+    if (!caseVideo.getAttribute('src')) caseVideo.src = caseVideo.dataset.src;
+    if (heroVideo) heroVideo.pause();
+    document.querySelectorAll('.slide video').forEach((v) => v.pause());
+    casePlay.hidden = true;
+    caseVideo.controls = true;
+    caseVideo.play().catch(() => {});
+  });
+  caseVideo.addEventListener('ended', () => { casePlay.hidden = false; caseVideo.controls = false; });
+}
+
 // ---- cost calculator ----
 const range = document.getElementById('calcRange');
 if (range) {
@@ -114,7 +129,7 @@ if (range) {
   const bE = document.getElementById('barEditor');
   const bC = document.getElementById('barCourse');
   const bL = document.getElementById('barLater');
-  const FIRST = 30 + 34, LATER = 34;
+  const FIRST = 30 + 40, LATER = 40; // Claude Pro is about 40 AZN a month
   const update = () => {
     const n = Number(range.value);
     const lo = n * 20, hi = n * 30;

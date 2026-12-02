@@ -39,6 +39,9 @@
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-term" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 9l3 3-3 3M12 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="i-mem" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grow" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 9.2c-.6-.9-1.7-1.4-3-1.4-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4.4 0 1.3-1.3 2.3-3 2.3-1.4 0-2.6-.6-3.2-1.6M12 6v1.8M12 16.7v1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -49,6 +52,7 @@
   </a>
   <nav aria-label="Bölmələr">
     <a href="#netice">Nəticələr</a>
+    <a href="#qazanc">Qazanc</a>
     <a href="#muqayise">Müqayisə</a>
     <a href="#icinde">Kursun içində</a>
     <a href="#suallar">Suallar</a>
@@ -68,7 +72,7 @@
     <p class="hero__lead rise">Mövzunu yazırsan, Claude ssenarini, səsi, animasiyanı, subtitri və səs effektlərini özü hazırlayır. Sənə hazır videonu paylaşmaq qalır.</p>
     <div class="hero__act rise">
       <a class="btn btn--accent js-buy" href="https://wa.me/994556041922">Kursu al · 30 ₼</a>
-      <p class="hero__note">Bir dəfəlik ödəniş. Gələcək dərslər də daxildir.</p>
+      <p class="hero__note">Bir dəfəlik ödəniş, gələcək dərslər daxil.<br>Claude Pro abunəliyi ayrıca: <a href="#xerc">tam xərc</a></p>
     </div>
   </div>
   <figure class="hero__reel rise">
@@ -121,7 +125,52 @@
   </div>
 </section>
 
-<!-- 3. HOW IT WORKS: flow of drawn steps -->
+<!-- 3. WHAT YOU GAIN -->
+<section class="gain field field--paper" id="qazanc" aria-labelledby="h-gain">
+  <div class="gain__head">
+    <h2 id="h-gain" class="h2 reveal">Bu kursla nə qazanırsan</h2>
+    <p class="reveal">Video düzəltmək məqsəd deyil. Məqsəd səhifəni böyütmək, müştəri tapmaq və vaxtına qənaət etməkdir.</p>
+  </div>
+  <ul class="gains">
+    <li class="gain-card reveal">
+      <span class="gain-card__ic"><svg><use href="#i-grow"/></svg></span>
+      <h3>Öz səhifəni böyüt</h3>
+      <p>Montajçı gözləmədən hər gün öz stilində Reels paylaşırsan. Ardıcıl paylaşım böyümənin əsasıdır.</p>
+    </li>
+    <li class="gain-card gain-card--money reveal">
+      <span class="gain-card__ic"><svg><use href="#i-coin"/></svg></span>
+      <h3>Bizneslərə video sat</h3>
+      <p>Bir Reels-in montajı 20–30 ₼-dır. Kursun pulunu ilk müştəridən geri qaytarırsan.</p>
+      <p class="gain-card__big"><b>1 müştəri</b> = kurs ödənildi</p>
+    </li>
+    <li class="gain-card reveal">
+      <span class="gain-card__ic"><svg><use href="#i-clock"/></svg></span>
+      <h3>Saatlara qənaət et</h3>
+      <p>Ssenari, səs, montaj və subtitr Claude-dadır. Sən mövzunu yazırsan və nəticəni təsdiqləyirsən.</p>
+    </li>
+  </ul>
+
+  <div class="case reveal">
+    <figure class="case__media">
+      <div class="device"><div class="phone">
+        <video preload="none" playsinline poster="media/polad-auto.jpg" data-src="media/polad-auto.mp4" id="caseVideo"></video>
+        <button class="slide__play" type="button" id="casePlay" aria-label="Polad Auto Akademiya videosunu səsli izlə"><svg><use href="#i-play"/></svg></button>
+      </div></div>
+    </figure>
+    <div class="case__text">
+      <h3 class="case__title">Polad Auto Akademiya</h3>
+      <p><strong class="case__tag">Real müştəri.</strong> Sürücülük kursu üçün hazırladığım video. Eyni 3D skill, amma onların rəngləri, loqosu və mövzusu ilə: «Cəmi 40 manata texniki baxış?»</p>
+      <ul class="ticks">
+        <li>Müştərinin brendi bir dəfə qeyd olunur</li>
+        <li>Hər yeni video eyni stildə çıxır</li>
+        <li>Sən montaj etmirsən, Claude edir</li>
+      </ul>
+      <a class="btn btn--accent" href="https://www.instagram.com/avtosuruculukkursu/" target="_blank" rel="noopener">Səhifəyə bax</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. HOW IT WORKS: flow of drawn steps -->
 <section class="how field field--stone" aria-labelledby="h-how">
   <div class="how__intro">
     <h2 id="h-how" class="h2 reveal">Bir cümlədən hazır videoya</h2>
@@ -208,12 +257,13 @@
         <tr><th scope="row">Qiymət</th><td class="vs__us"><b>30 ₼</b><small>bir dəfə</small></td><td><b>200–300 ₼</b><small>bir dəfə</small></td><td><b>20–30 ₼</b><small>hər video</small></td></tr>
         <tr><th scope="row">Hazır skill-lər: 3D, izah, illüstrasiya</th><td class="vs__us"><svg class="yes" aria-label="var"><use href="#i-check"/></svg></td><td><svg class="no" aria-label="yox"><use href="#i-cross"/></svg></td><td><svg class="no" aria-label="yox"><use href="#i-cross"/></svg></td></tr>
         <tr><th scope="row">Gələcək kurslar və skill-lər pulsuz</th><td class="vs__us"><svg class="yes" aria-label="var"><use href="#i-check"/></svg></td><td><svg class="no" aria-label="yox"><use href="#i-cross"/></svg></td><td><svg class="no" aria-label="yox"><use href="#i-cross"/></svg></td></tr>
-        <tr><th scope="row">İstənilən vaxt dəstək</th><td class="vs__us"><svg class="yes" aria-label="var"><use href="#i-check"/></svg></td><td><svg class="no" aria-label="yox"><use href="#i-cross"/></svg></td><td><svg class="no" aria-label="yox"><use href="#i-cross"/></svg></td></tr>
+        <tr><th scope="row">İstənilən vaxt dəstək</th><td class="vs__us"><svg class="yes" aria-label="var"><use href="#i-check"/></svg></td><td><span class="dash" aria-label="kursdan asılıdır">—</span></td><td><svg class="no" aria-label="yox"><use href="#i-cross"/></svg></td></tr>
         <tr><th scope="row">Videonu istədiyin vaxt özün hazırlayırsan</th><td class="vs__us"><svg class="yes" aria-label="var"><use href="#i-check"/></svg></td><td><svg class="yes yes--muted" aria-label="var"><use href="#i-check"/></svg></td><td><svg class="no" aria-label="yox"><use href="#i-cross"/></svg></td></tr>
         <tr><th scope="row">Hər video avtomatik sənin brendində</th><td class="vs__us"><svg class="yes" aria-label="var"><use href="#i-check"/></svg></td><td><svg class="no" aria-label="yox"><use href="#i-cross"/></svg></td><td><svg class="no" aria-label="yox"><use href="#i-cross"/></svg></td></tr>
         <tr><th scope="row">Montaj proqramı öyrənmək lazım deyil</th><td class="vs__us"><svg class="yes" aria-label="var"><use href="#i-check"/></svg></td><td><svg class="no" aria-label="yox"><use href="#i-cross"/></svg></td><td><svg class="yes yes--muted" aria-label="var"><use href="#i-check"/></svg></td></tr>
       </tbody>
     </table>
+    <p class="vs__note">«Digər kurslar»: Azərbaycanda satılan oxşar kursların ümumi vəziyyəti. «—» kursdan asılıdır.</p>
   </div>
 
   <div class="calc reveal" id="calc">
@@ -231,15 +281,15 @@
       <div class="cbar cbar--win">
         <span class="cbar__label">Kursla, ilk ay</span>
         <span class="cbar__track"><span class="cbar__fill" id="barCourse"></span></span>
-        <span class="cbar__val">64 ₼</span>
+        <span class="cbar__val">70 ₼</span>
       </div>
       <div class="cbar cbar--win">
         <span class="cbar__label">Kursla, sonrakı aylar</span>
         <span class="cbar__track"><span class="cbar__fill" id="barLater"></span></span>
-        <span class="cbar__val">34 ₼</span>
+        <span class="cbar__val">40 ₼</span>
       </div>
     </div>
-    <p class="calc__note" id="calcNote">Kursla: 30 ₼ bir dəfə + Claude Pro abunəliyi (təxminən 34 ₼ / 20$ ayda, Anthropic-ə ödənir). Səs üçün ElevenLabs-ın pulsuz planı ilə başlamaq olar.</p>
+    <p class="calc__note" id="calcNote">Kursla: 30 ₼ bir dəfə + Claude Pro abunəliyi (təxminən 40 ₼ ayda, Anthropic-ə ödənir, istədiyin vaxt dayandıra bilərsən). Səs üçün ElevenLabs-ın pulsuz planı ilə başlamaq olar.</p>
   </div>
 </section>
 
@@ -313,15 +363,22 @@
             </g>
           </svg>
         </div>
-        <ul class="ticks">
-          <li>three.js ilə gecə şəhəri: işıqlı pəncərəli binalar, küçə lampaları, ağaclar, insanlar</li>
+        <div class="block__copy">
+          <ul class="ticks ticks--main">
+            <li>Kino kimi 3D gecə şəhəri: binalar, maşınlar, işıqlar</li>
+            <li>Sənin şəhərin və onun simvolu, məsələn Alov qüllələri</li>
+            <li>Nəqliyyat, növbə, tikinti, pul kimi real həyat mövzuları üçün</li>
+          </ul>
+          <details class="more"><summary>Bütün detallar</summary><ul class="ticks ticks--sm">
+          <li>3D gecə şəhəri: işıqlı pəncərəli binalar, küçə lampaları, ağaclar, insanlar</li>
           <li>Maşınların əyləc işıqları və yolda qırmızı əksi</li>
           <li>Real tıxac simulyasiyası: əyləc zənciri, tıxac dalğası</li>
           <li>Sənin şəhərinin simvolu, məsələn Alov qüllələri, animasiyalı işıqla</li>
           <li>Kinematik kamera: yavaş yaxınlaşma, fırlanma, zoom</li>
-          <li>Yol nişanı stilində yazılar, bloom, vinyet və duman</li>
+          <li>Yol nişanı stilində yazılar, parıltı və duman effektləri</li>
           <li>Nəqliyyatdan başqa mövzular da: növbələr, tikinti, çatdırılma, pul axını</li>
-        </ul>
+        </ul></details>
+        </div>
       </div>
     </article>
 
@@ -364,15 +421,22 @@
             </g>
           </svg>
         </div>
-        <ul class="ticks">
+        <div class="block__copy">
+          <ul class="ticks ticks--main">
+            <li>Kartlar, möhürlər, chat və tətbiq pəncərələri ilə canlı izah</li>
+            <li>Hər şey sənin brend rənglərində</li>
+            <li>AI alətləri, tətbiqlər, siyahılar və «necə edilir» videoları üçün</li>
+          </ul>
+          <details class="more"><summary>Bütün detallar</summary><ul class="ticks ticks--sm">
           <li>Brend rəngində, ağ şəbəkəli hərəkətli lövhə</li>
           <li>Sancaqlı və lentli kağız kartlar</li>
           <li>Şüşə effektli tətbiq pəncərələri, chat balonları, yazı yazan terminal</li>
           <li>Silkələnərək düşən möhürlər, marker xətləri, qırmızı üstündən xətt</li>
           <li>Müqayisə kartları, axtarış nəticələri, qrafiklər, kabel və bağlantılar</li>
-          <li>Səhnələr arası whip-zoom keçid və ağ flaş</li>
+          <li>Səhnələr arası sürətli zoom keçidləri və ağ flaş</li>
           <li>Tətbiqlər, AI alətləri, siyahılar və «necə edilir» videoları üçün</li>
-        </ul>
+        </ul></details>
+        </div>
       </div>
     </article>
 
@@ -418,7 +482,13 @@
             </g>
           </svg>
         </div>
-        <ul class="ticks">
+        <div class="block__copy">
+          <ul class="ticks ticks--main">
+            <li>Sənə bənzəyən, danışan cizgi personaj</li>
+            <li>Alov, mətbəx, telefon kimi detallı illüstrasiyalar</li>
+            <li>Gündəlik suallar, məişət və sağlamlıq mövzuları üçün</li>
+          </ul>
+          <details class="more"><summary>Bütün detallar</summary><ul class="ticks ticks--sm">
           <li>Sənə bənzəyən cizgi personaj: ağzı səslə tərpənir, göz qırpır, əli ilə göstərir</li>
           <li>Detallı illüstrasiyalar: alov, qazan, mətbəx, telefon, istənilən əşya</li>
           <li>İşıq, qığılcım və parıltı effektləri</li>
@@ -426,23 +496,24 @@
           <li>Paylaşım üçün hazır cover şəkli</li>
           <li>Əlavə səs paketi: alışqan, sprey, möhür, siqnal, damcı, zərbə, bildiriş</li>
           <li>Gündəlik suallar, sağlamlıq, məişət və izah mövzuları üçün</li>
-        </ul>
+        </ul></details>
+        </div>
       </div>
     </article>
 
     <article class="block block--wide reveal">
       <h3>Hər skill-də hazır</h3>
       <ul class="kit">
-        <li><span class="kit__ic"><svg><use href="#i-doc"/></svg></span><b>Viral ssenari</b>8 hissə: hook, açıq suallar, çağırış</li>
-        <li><span class="kit__ic"><svg><use href="#i-wave"/></svg></span><b>Səs</b>ElevenLabs, Claude in Chrome vasitəsilə</li>
-        <li><span class="kit__ic"><svg><use href="#i-cc"/></svg></span><b>Subtitr</b>Whisper ilə sözbəsöz, cari söz sənin rəngində</li>
-        <li><span class="kit__ic"><svg><use href="#i-sound"/></svg></span><b>Səs effektləri</b>whoosh, klik, riser, klaviatura, avtomatik</li>
+        <li><span class="kit__ic"><svg><use href="#i-doc"/></svg></span><b>Viral ssenari</b>izləyicini sona qədər saxlayan quruluş</li>
+        <li><span class="kit__ic"><svg><use href="#i-wave"/></svg></span><b>Səs</b>seçdiyin süni intellekt səsi, ElevenLabs-da</li>
+        <li><span class="kit__ic"><svg><use href="#i-cc"/></svg></span><b>Subtitr</b>sözbəsöz, oxunan söz sənin rəngində</li>
+        <li><span class="kit__ic"><svg><use href="#i-sound"/></svg></span><b>Səs effektləri</b>keçidlərdə, kliklərdə və yazıda, avtomatik</li>
         <li><span class="kit__ic"><svg><use href="#i-badge"/></svg></span><b>Watermark</b>sənin adın və «1/5» irəliləmə göstəricisi</li>
-        <li><span class="kit__ic"><svg><use href="#i-chat"/></svg></span><b>Sonluq</b>Instagram şərhi yazılır, DM bildirişi gəlir</li>
-        <li><span class="kit__ic"><svg><use href="#i-image"/></svg></span><b>Önizləmə</b>render-dən əvvəl kadr şəkilləri</li>
+        <li><span class="kit__ic"><svg><use href="#i-chat"/></svg></span><b>Sonluq</b>«şərh yaz, DM-ə göndərim» səhnəsi</li>
+        <li><span class="kit__ic"><svg><use href="#i-image"/></svg></span><b>Önizləmə</b>video hazır olmadan kadrlara baxırsan</li>
         <li><span class="kit__ic"><svg><use href="#i-mem"/></svg></span><b>Brend yaddaşı</b>bir dəfə 15 sual, sonra hər video</li>
         <li><span class="kit__ic"><svg><use href="#i-loop"/></svg></span><b>Rəyini öyrənir</b>növbəti videoda düzəldir</li>
-        <li><span class="kit__ic"><svg><use href="#i-term"/></svg></span><b>Bir əmrlə quraşdırma</b>FFmpeg, Whisper, Node, Remotion, three.js</li>
+        <li><span class="kit__ic"><svg><use href="#i-term"/></svg></span><b>Avtomatik quraşdırma</b>lazım olan proqramları özü yükləyir</li>
       </ul>
     </article>
 
@@ -456,7 +527,7 @@
         <ul class="ticks">
           <li>Kompüter: Mac və ya Windows</li>
           <li>Google Chrome brauzeri</li>
-          <li>Ödənişli Claude planı (Pro, təxminən 20$ ayda, kursa daxil deyil)</li>
+          <li>Ödənişli Claude planı (Pro, təxminən 40 ₼ ayda, kursa daxil deyil)</li>
           <li>ElevenLabs hesabı</li>
           <li>Təxminən 4 GB boş yer</li>
           <li>Claude Code, Claude in Chrome və ElevenLabs qoşulmasını özün edirsən, dərslərdə addım-addım göstərilir</li>
@@ -490,7 +561,7 @@
   </div>
   <div class="future__text reveal">
     <p>Kursu alanda bağlı Telegram qrupuna düşürsən. Çoxlarının fərqinə varmadığı ən dəyərli hissə budur: gələcəkdə hazırlayacağım hər yeni kurs, məsələn süni intellektlə video montaj, öyrəndiyim və tapdığım hər yeni skill, çəkdiyim hər yeni dərs eyni qrupa gəlir. Əlavə ödəniş yoxdur.</p>
-    <p>Sualın və ya problemin olanda istənilən vaxt yazırsan, cavab verirəm. Quraşdırmada ilişsən də, videon alınmasa da, tək qalmırsan.</p>
+    <p><strong class="promise">İlk videonu çıxarana qədər kömək edirəm.</strong> Sualın və ya problemin olanda istənilən vaxt yazırsan, cavab verirəm. Quraşdırmada ilişsən də, videon alınmasa da, tək qalmırsan.</p>
   </div>
 </section>
 
@@ -524,15 +595,25 @@
 <!-- 8. PRICE -->
 <section class="price field field--accent" id="qiymet" aria-labelledby="h-price">
   <h2 id="h-price" class="price__line reveal"><span>Bütün kurs,</span> <span>bir dəfə <span class="price__tag">30 ₼</span></span></h2>
-  <div class="price__foot">
-    <ul class="price__list reveal">
-      <li><svg><use href="#i-check"/></svg>4 hissə video dərs</li>
-      <li><svg><use href="#i-check"/></svg>3 skill</li>
-      <li><svg><use href="#i-check"/></svg>Bağlı Telegram qrupu</li>
-      <li><svg><use href="#i-check"/></svg>Gələcək bütün kurslar</li>
-      <li><svg><use href="#i-check"/></svg>İstənilən vaxt dəstək</li>
-    </ul>
-    <a class="btn btn--ink reveal js-buy" href="https://wa.me/994556041922">WhatsApp-da al</a>
+  <div class="price__grid">
+    <div class="receipt reveal" id="xerc">
+      <h3>Tam xərc, gizli heç nə yoxdur</h3>
+      <dl>
+        <div><dt>Kurs, skill-lər, Telegram qrupu</dt><dd>30 ₼<small>bir dəfə</small></dd></div>
+        <div><dt>Gələcək kurslar və dəstək</dt><dd>0 ₼<small>daxildir</small></dd></div>
+        <div><dt>Claude Pro, Anthropic-ə</dt><dd>~40 ₼<small>ayda, istədiyin vaxt dayandırırsan</small></dd></div>
+        <div><dt>ElevenLabs səsi</dt><dd>0 ₼-dan<small>pulsuz planla başla</small></dd></div>
+      </dl>
+    </div>
+    <div class="buy reveal">
+      <h3>Necə alıram</h3>
+      <ol class="buy__steps">
+        <li><span>1</span>Düyməyə bas, WhatsApp-da mesaj özü yazılır</li>
+        <li><span>2</span>Ödənişi edirsən</li>
+        <li><span>3</span>Telegram qrupuna əlavə olunursan və dərslərə başlayırsan</li>
+      </ol>
+      <a class="btn btn--ink js-buy" href="https://wa.me/994556041922">WhatsApp-da al · 30 ₼</a>
+    </div>
   </div>
 </section>
 
@@ -550,7 +631,7 @@
     </details>
     <details name="faq" class="reveal">
       <summary>Claude Pro qiymətə daxildir?<span class="pm" aria-hidden="true"></span></summary>
-      <p>Xeyr. Ödənişli Claude planı (Pro, təxminən 20$ ayda) lazımdır və birbaşa Anthropic-ə ödənir. Pulsuz Claude planı bu iş üçün kifayət etmir.</p>
+      <p>Xeyr. Ödənişli Claude planı (Pro, təxminən 40 ₼ ayda) lazımdır və birbaşa Anthropic-ə ödənir. Aylıq abunədir, istədiyin vaxt dayandıra bilərsən. Pulsuz Claude planı bu iş üçün kifayət etmir.</p>
     </details>
     <details name="faq" class="reveal">
       <summary>ElevenLabs pulludur?<span class="pm" aria-hidden="true"></span></summary>
@@ -573,8 +654,8 @@
       <p>Bəli. Bu kursu alanlar eyni Telegram qrupundadır və gələcək hər yeni kurs, skill və dərs ora əlavə olunur.</p>
     </details>
     <details name="faq" class="reveal">
-      <summary>Müştərilər üçün video düzəldə bilərəm?<span class="pm" aria-hidden="true"></span></summary>
-      <p>Bəli. Hazırladığın videolar sənindir. Rəngləri, loqonu və səsi dəyişib başqa brend üçün də video çıxara bilərsən.</p>
+      <summary>Bu kursla pul qazana bilərəm?<span class="pm" aria-hidden="true"></span></summary>
+      <p>Bəli, bu mümkündür. Bizneslər bir Reels üçün adətən 20–30 ₼ ödəyir. Brendi dəyişib müştərinin rəngləri, loqosu və səsi ilə video hazırlayırsan, Polad Auto Akademiya kimi. Qazanc müştəri tapmağından asılıdır, amma kursun pulu bir müştəri ilə çıxır.</p>
     </details>
   </div>
 </section>

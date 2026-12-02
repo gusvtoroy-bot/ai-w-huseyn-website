@@ -71,9 +71,10 @@ if (track) {
     next.disabled = i === slides.length - 1;
     stopAll(slides[i]);
   };
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const goTo = (i) => {
     const k = Math.max(0, Math.min(slides.length - 1, i));
-    track.scrollTo({ left: k * track.clientWidth, behavior: 'smooth' });
+    track.scrollTo({ left: k * track.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
   };
   prev.addEventListener('click', () => goTo(current - 1));
   next.addEventListener('click', () => goTo(current + 1));
@@ -160,7 +161,7 @@ function closePlayer() {
   pv.load();
   if (player.open) player.close();
 }
-document.getElementById('heroSound')?.addEventListener('click', () => openPlayer('media/fantom-tixac.mp4'));
+document.getElementById('heroSound')?.addEventListener('click', () => openPlayer('media/avtobus-isiqforu.mp4'));
 document.getElementById('playerClose').addEventListener('click', closePlayer);
 player.addEventListener('close', () => { pv.pause(); if (heroVideo) heroVideo.play().catch(() => {}); });
 player.addEventListener('click', (e) => { if (e.target === player) closePlayer(); });
@@ -175,4 +176,10 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.1 });
   document.querySelectorAll('video').forEach((v) => { if (v.id !== 'playerVideo') vio.observe(v); });
+
+  // looping CSS drawings (waveform, playhead, caret, flames) pause off screen to save battery
+  const aio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting));
+  });
+  document.querySelectorAll('.art').forEach((el) => aio.observe(el));
 }

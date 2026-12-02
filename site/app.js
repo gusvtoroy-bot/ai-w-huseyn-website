@@ -132,11 +132,11 @@ if (range) {
   const FIRST = 30 + 40, LATER = 40; // Claude Pro is about 40 AZN a month
   const update = () => {
     const n = Number(range.value);
-    const lo = n * 20, hi = n * 30;
-    const max = Math.max(hi, FIRST);
+    const editor = n * 80; // an editor asks about 80 AZN per Reel
+    const max = Math.max(editor, FIRST);
     out.textContent = n;
-    ed.textContent = `${lo}–${hi} ₼`;
-    bE.style.width = (hi / max) * 100 + '%';
+    ed.textContent = `${editor} ₼`;
+    bE.style.width = (editor / max) * 100 + '%';
     bC.style.width = (FIRST / max) * 100 + '%';
     bL.style.width = (LATER / max) * 100 + '%';
   };
